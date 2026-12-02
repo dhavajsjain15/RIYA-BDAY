@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f0914">
+  <title>Make a Wish · Riyaaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="nav">
+      <a class="logo" href="index.html">Happy <span>Birthday.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="memories.html">Prettiest Moments</a>
+        <a class="is-current" href="cake.html">Make a Wish</a>
+        <a href="letter.html">Your Letter</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="sound-toggle" class="sound-btn" type="button" aria-pressed="false" aria-label="Toggle birthday chime melody">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span class="sound-label">Chimes</span>
+        </button>
+        <a class="nav-cta" href="letter.html">Open letter</a>
+      </div>
+    </header>
+
+    <main class="page-main cake-section">
+      <div class="section-heading">
+        <h2>A cake made <em>just for you.</em></h2>
+        <p>Drag to spin the 3D cake, tap to cut a slice, and make your birthday wish.</p>
+      </div>
+
+      <div class="cake-stage">
+        <canvas id="cake-canvas" aria-label="Interactive 3D birthday cake"></canvas>
+        <div class="cake-hint">Drag to rotate &middot; Tap to cut</div>
+      </div>
+
+      <p id="cake-status" class="cake-status" aria-live="polite">Your wish is one tap away.</p>
+
+      <div class="cake-actions">
+        <button id="cut-cake-btn" class="button button-outline" type="button">Cut a slice</button>
+        <button id="wish" class="button button-primary" type="button">Make a wish ✨</button>
+      </div>
+
+      <div class="page-footer-nav">
+        <a class="button button-ghost" href="memories.html">← Prettiest Moments</a>
+        <a class="button button-primary" href="letter.html">Next: Open Your Letter →</a>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    (function initCake3D() {
+      const canvas = document.getElementById("cake-canvas");
+      const statusEl = document.getElementById("cake-status");
+      const cutBtn = document.getElementById("cut-cake-btn");
+      const wishBtn = document.getElementById("wish");
+      if (!canvas || !window.THREE) return;
+
+      const THREE = window.THREE;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const stage = canvas.parentElement;
+      renderer.setSize(stage.clientWidth, stage.clientHeight);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, stage.clientWidth / stage.clientHeight, 0.1, 50);
+      camera.position.set(0, 2.7, 6.2);
+      camera.lookAt(0, 0.6, 0);
+
+      scene.add(new THREE.AmbientLight(0xffe6f0, 0.75));
+      const keyLight = new THREE.DirectionalLight(0xfff0e5, 1.35);
+      keyLight.position.set(4, 6, 4);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0xe84a6f, 0.8);
+      rimLight.position.set(-4, 3, -3);
+      scene.add(rimLight);
+
+      const candleLight = new THREE.PointLight(0xffb85c, 2.2, 8);
+      candleLight.position.set(0, 2.2, 0);
+      scene.add(candleLight);
+
+      const cakeGroup = new THREE.Group();
+      scene.add(cakeGroup);
+
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xf5c97b, metalness: 0.75, roughness: 0.25 });
+      const plate = new THREE.Mesh(new THREE.CylinderGeometry(2.05, 2.15, 0.14, 48), goldMat);
+      plate.position.y = -0.05;
+      cakeGroup.add(plate);
+
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.65, 0.55, 32), goldMat);
+      stem.position.y = -0.38;
+      cakeGroup.add(stem);
+
+      const spongeMat = new THREE.MeshStandardMaterial({ color: 0xc95f86, roughness: 0.55 });
+      const icingMat = new THREE.MeshStandardMaterial({ color: 0xffe6ef, roughness: 0.32 });
+      const berryMat = new THREE.MeshStandardMaterial({ color: 0xb81d48, roughness: 0.25 });
+
+      const wedgeAngle = Math.PI * 0.24;
+      const mainBody = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.5, 1.54, 1.15, 48, 1, false, wedgeAngle, Math.PI * 2 - wedgeAngle),
+        spongeMat
+      );
+      mainBody.position.y = 0.6;
+      cakeGroup.add(mainBody);
+
+      const mainTop = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.53, 1.53, 0.18, 48, 1, false, wedgeAngle, Math.PI * 2 - wedgeAngle),
+        icingMat
+      );
+      mainTop.position.y = 1.22;
+      cakeGroup.add(mainTop);
+
+      for (let i = 0; i < 8; i++) {
+        const a = wedgeAngle + 0.35 + (i / 8) * (Math.PI * 2 - wedgeAngle - 0.5);
+        const rosette = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), icingMat);
+        rosette.position.set(Math.sin(a) * 1.15, 1.36, Math.cos(a) * 1.15);
+        cakeGroup.add(rosette);
+        if (i % 2 === 0) {
+          const berry = new THREE.Mesh(new THREE.SphereGeometry(0.09, 14, 14), berryMat);
+          berry.position.set(Math.sin(a + 0.18) * 0.92, 1.38, Math.cos(a + 0.18) * 0.92);
+          cakeGroup.add(berry);
+        }
+      }
+
+      const sliceGroup = new THREE.Group();
+      const sliceBody = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.5, 1.54, 1.15, 16, 1, false, 0, wedgeAngle),
+        spongeMat
+      );
+      sliceBody.position.y = 0.6;
+      sliceGroup.add(sliceBody);
+
+      const sliceTop = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.53, 1.53, 0.18, 16, 1, false, 0, wedgeAngle),
+        icingMat
+      );
+      sliceTop.position.y = 1.22;
+      sliceGroup.add(sliceTop);
+      cakeGroup.add(sliceGroup);
+
+      const candle = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.08, 0.08, 0.62, 18),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 })
+      );
+      candle.position.set(0, 1.6, 0);
+      cakeGroup.add(candle);
+
+      const flame = new THREE.Mesh(
+        new THREE.ConeGeometry(0.085, 0.26, 16),
+        new THREE.MeshBasicMaterial({ color: 0xffc864 })
+      );
+      flame.position.set(0, 2.04, 0);
+      cakeGroup.add(flame);
+
+      let isCut = false;
+      let sliceProgress = 0;
+      let targetRotY = -0.4;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragMoved = false;
+      let wishBoost = 0;
+
+      function toggleCut() {
+        isCut = !isCut;
+        statusEl.textContent = isCut
+          ? "A slice of happiness for Riyaaa! 🍰"
+          : "Tap the cake or button to cut a slice.";
+        cutBtn.textContent = isCut ? "Put slice back" : "Cut a slice";
+      }
+
+      cutBtn.addEventListener("click", toggleCut);
+      wishBtn.addEventListener("click", () => {
+        wishBoost = 1.0;
+        statusEl.textContent = "Make a wish, Riyaaa! May every beautiful thing find you ✨";
+        window.launchFireworks(5);
+        window.playWishChime();
+      });
+
+      canvas.addEventListener("pointerdown", (e) => {
+        isDragging = true;
+        dragMoved = false;
+        dragStartX = e.clientX;
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 5) dragMoved = true;
+        targetRotY += dx * 0.01;
+        dragStartX = e.clientX;
+      });
+      window.addEventListener("pointerup", () => {
+        if (isDragging && !dragMoved) toggleCut();
+        isDragging = false;
+      });
+
+      window.addEventListener("resize", () => {
+        if (!stage.clientWidth) return;
+        camera.aspect = stage.clientWidth / stage.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(stage.clientWidth, stage.clientHeight);
+      });
+
+      const clock = new THREE.Clock();
+      function animateCake() {
+        requestAnimationFrame(animateCake);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const t = clock.getElapsedTime();
+
+        if (!isDragging) targetRotY += dt * 0.25;
+        cakeGroup.rotation.y += (targetRotY - cakeGroup.rotation.y) * 0.08;
+
+        sliceProgress += ((isCut ? 1 : 0) - sliceProgress) * 0.1;
+        const midA = wedgeAngle * 0.5;
+        sliceGroup.position.set(
+          Math.sin(midA) * sliceProgress * 1.15,
+          sliceProgress * 0.12,
+          Math.cos(midA) * sliceProgress * 1.15
+        );
+        sliceGroup.rotation.z = -sliceProgress * 0.08;
+
+        wishBoost = Math.max(0, wishBoost - dt * 0.5);
+        const flicker = 1 + Math.sin(t * 14) * 0.08 + wishBoost * 0.6;
+        flame.scale.set(flicker, 1 + Math.cos(t * 11) * 0.12 + wishBoost * 0.7, flicker);
+        candleLight.intensity = 2.0 + Math.sin(t * 12) * 0.35 + wishBoost * 3.0;
+
+        renderer.render(scene, camera);
+      }
+      animateCake();
+    })();
+  </script>
+</body>
+</html>

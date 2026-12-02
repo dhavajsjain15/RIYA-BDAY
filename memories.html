@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f0914">
+  <title>Prettiest Moments · Riyaaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="nav">
+      <a class="logo" href="index.html">Happy <span>Birthday.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a class="is-current" href="memories.html">Prettiest Moments</a>
+        <a href="cake.html">Make a Wish</a>
+        <a href="letter.html">Your Letter</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="sound-toggle" class="sound-btn" type="button" aria-pressed="false" aria-label="Toggle birthday chime melody">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span class="sound-label">Chimes</span>
+        </button>
+        <a class="nav-cta" href="letter.html">Open letter</a>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div class="section-heading">
+        <h2>Prettiest <em>Moments.</em></h2>
+        <p>All 6 of our favourite memories—view them all at once or flip through in 3D.</p>
+      </div>
+
+      <div class="view-toggle" role="tablist" aria-label="Gallery view mode">
+        <button id="btn-grid-view" class="is-active" type="button" role="tab" aria-selected="true">All 6 Photos</button>
+        <button id="btn-3d-view" type="button" role="tab" aria-selected="false">3D Coverflow</button>
+      </div>
+
+      <!-- All 6 Photos 3D Tilt Grid -->
+      <div id="grid-view" class="photos-grid"></div>
+
+      <!-- 3D Spatial Coverflow View -->
+      <div id="coverflow-view" class="is-hidden">
+        <div class="coverflow-stage" id="coverflow-stage" tabindex="0" aria-label="3D Photo Memories Carousel">
+          <div class="coverflow-track" id="coverflow-track"></div>
+          <button class="gallery-arrow previous" id="previous" type="button" aria-label="Previous photo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          </button>
+          <button class="gallery-arrow next" id="next" type="button" aria-label="Next photo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="gallery-meta">
+          <span id="photo-count" class="photo-count">01 / 06</span>
+          <strong id="photo-caption" class="photo-caption">Blooming in red at our favourite spot</strong>
+        </div>
+        <div class="gallery-dots" id="dots" aria-label="Choose photo"></div>
+      </div>
+
+      <div class="page-footer-nav">
+        <a class="button button-ghost" href="index.html">← Back to Home</a>
+        <a class="button button-primary" href="cake.html">Next: Make a Wish →</a>
+      </div>
+    </main>
+  </div>
+
+  <div id="lightbox" class="lightbox is-hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close photo viewer">×</button>
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    const photos = [
+      { src: "assets/photo-1.jpg", caption: "Blooming in red at our favourite spot" },
+      { src: "assets/photo-2.jpg", caption: "Glowing brighter than the neon" },
+      { src: "assets/photo-3.jpg", caption: "My favourite person & partner in crime" },
+      { src: "assets/photo-4.jpg", caption: "Smiles that make every day better" },
+      { src: "assets/photo-5.jpg", caption: "Double trouble in the mirror" },
+      { src: "assets/photo-6.jpg", caption: "Effortlessly iconic, always" }
+    ];
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+
+    function openLightbox(photo) {
+      lightboxImg.src = photo.src;
+      lightboxImg.alt = photo.caption;
+      lightboxCaption.textContent = photo.caption;
+      lightbox.classList.remove("is-hidden");
+    }
+
+    document.getElementById("lightbox-close").addEventListener("click", () => lightbox.classList.add("is-hidden"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.add("is-hidden");
+    });
+
+    // Grid View (All 6 Photos)
+    const gridView = document.getElementById("grid-view");
+    photos.forEach((photo) => {
+      const fig = document.createElement("figure");
+      fig.className = "photo-tile";
+      fig.innerHTML = `<img src="${photo.src}" alt="${photo.caption}"><figcaption>${photo.caption}</figcaption>`;
+      fig.addEventListener("click", () => openLightbox(photo));
+      window.attachTilt(fig, 8);
+      gridView.appendChild(fig);
+    });
+
+    // 3D Coverflow View
+    const track = document.getElementById("coverflow-track");
+    const captionEl = document.getElementById("photo-caption");
+    const countEl = document.getElementById("photo-count");
+    const dotsEl = document.getElementById("dots");
+    const stageEl = document.getElementById("coverflow-stage");
+    let photoIndex = 0;
+    const cardEls = [];
+
+    photos.forEach((photo, index) => {
+      const card = document.createElement("div");
+      card.className = "coverflow-card";
+      card.innerHTML = `<img src="${photo.src}" alt="${photo.caption}">`;
+      card.addEventListener("click", () => {
+        if (index === photoIndex) openLightbox(photo);
+        else showPhoto(index);
+      });
+      track.appendChild(card);
+      cardEls.push(card);
+
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute("aria-label", `Show photo ${index + 1}`);
+      dot.addEventListener("click", () => showPhoto(index));
+      dotsEl.appendChild(dot);
+    });
+
+    function showPhoto(index) {
+      photoIndex = (index + photos.length) % photos.length;
+      const spread = window.innerWidth < 640 ? 150 : 230;
+      cardEls.forEach((card, i) => {
+        let offset = i - photoIndex;
+        if (offset > photos.length / 2) offset -= photos.length;
+        if (offset < -photos.length / 2) offset += photos.length;
+        const abs = Math.abs(offset);
+        card.style.transform = `translate(-50%, -50%) translate3d(${offset * spread}px, 0, ${-abs * 150}px) rotateY(${offset * -24}deg) scale(${offset === 0 ? 1 : Math.max(0.72, 1 - abs * 0.12)})`;
+        card.style.zIndex = String(10 - abs);
+        card.style.opacity = String(abs > 2 ? 0 : 1 - abs * 0.22);
+        card.style.pointerEvents = abs > 2 ? "none" : "auto";
+        card.classList.toggle("is-active", offset === 0);
+      });
+      captionEl.textContent = photos[photoIndex].caption;
+      countEl.textContent = `${String(photoIndex + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
+      [...dotsEl.children].forEach((dot, i) => dot.classList.toggle("active", i === photoIndex));
+    }
+
+    document.getElementById("previous").addEventListener("click", () => showPhoto(photoIndex - 1));
+    document.getElementById("next").addEventListener("click", () => showPhoto(photoIndex + 1));
+    stageEl.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") showPhoto(photoIndex - 1);
+      if (e.key === "ArrowRight") showPhoto(photoIndex + 1);
+    });
+    window.addEventListener("resize", () => showPhoto(photoIndex));
+    showPhoto(0);
+
+    // Toggle between Grid and 3D Coverflow
+    const btnGrid = document.getElementById("btn-grid-view");
+    const btn3d = document.getElementById("btn-3d-view");
+    const coverflowView = document.getElementById("coverflow-view");
+
+    btnGrid.addEventListener("click", () => {
+      btnGrid.classList.add("is-active");
+      btn3d.classList.remove("is-active");
+      gridView.classList.remove("is-hidden");
+      coverflowView.classList.add("is-hidden");
+    });
+
+    btn3d.addEventListener("click", () => {
+      btn3d.classList.add("is-active");
+      btnGrid.classList.remove("is-active");
+      coverflowView.classList.remove("is-hidden");
+      gridView.classList.add("is-hidden");
+      showPhoto(photoIndex);
+    });
+  </script>
+</body>
+</html>

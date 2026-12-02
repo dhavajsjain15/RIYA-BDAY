@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f0914">
+  <title>Forever &amp; Always · Riyaaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="nav">
+      <a class="logo" href="index.html">Happy <span>Birthday.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="memories.html">Prettiest Moments</a>
+        <a href="cake.html">Make a Wish</a>
+        <a href="letter.html">Your Letter</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="sound-toggle" class="sound-btn" type="button" aria-pressed="false" aria-label="Toggle birthday chime melody">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span class="sound-label">Chimes</span>
+        </button>
+        <a class="nav-cta" href="index.html">Hub</a>
+      </div>
+    </header>
+
+    <main class="page-main final">
+      <div class="final-star" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
+      </div>
+      <h2>So grateful to have<br><em>you in my life.</em></h2>
+      <p>Thank you for being you, Riyaaa. Life is brighter, happier, and a whole lot more beautiful with you in it.</p>
+      <div class="final-flourish">♡ &nbsp; Happy Birthday Riyaaa &nbsp; ♡</div>
+      <div class="cake-actions final-btn">
+        <button id="replay-fireworks" class="button button-primary" type="button">Launch birthday fireworks ✨</button>
+        <a class="button button-ghost" href="index.html">Back to Home</a>
+      </div>
+    </main>
+
+    <footer>Made with love, for Riyaaa’s special day <span>♡</span></footer>
+  </div>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    window.setTimeout(() => window.launchFireworks(4), 300);
+    document.getElementById("replay-fireworks").addEventListener("click", () => {
+      window.launchFireworks(6);
+      window.playWishChime();
+    });
+  </script>
+</body>
+</html>

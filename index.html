@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f0914">
+  <title>Happiest Birthday Riyaaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- Stage 1: 3D Tilt Password Gate -->
+  <section id="lock" class="gate screen">
+    <div class="gate-card tilt-surface" id="gate-card">
+      <div class="monogram" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
+        </svg>
+      </div>
+      <h1>For <em>Riyaaa.</em></h1>
+      <p class="gate-copy">A private little celebration awaits behind one small clue.</p>
+      <label class="clue" for="password">Your birth year</label>
+      <form id="unlock-form">
+        <input id="password" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit year" autocomplete="off" required>
+        <button class="button button-primary" type="submit">
+          <span>Unlock the surprise</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </button>
+      </form>
+      <p id="error" class="error" aria-live="polite"></p>
+      <span class="gate-foot">made with love &middot; just for you</span>
+    </div>
+  </section>
+
+  <!-- Stage 2: 3D Orbital Welcome Portal -->
+  <section id="welcome" class="welcome screen is-hidden">
+    <div class="orbital-stage" aria-hidden="true">
+      <div class="welcome-orbit orbit-a"></div>
+      <div class="welcome-orbit orbit-b"></div>
+      <div class="welcome-orbit orbit-c"></div>
+    </div>
+    <div class="welcome-content">
+      <h1>Something special<br><em>is waiting for you…</em></h1>
+      <p>Short, sweet, and made just for you—tap any chapter below to reveal each surprise.</p>
+      <button id="open-surprise" class="button button-primary" type="button">
+        <span>Enter your surprise</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Stage 3: Short & Sweet Surprise Hub -->
+  <div id="hub" class="page-shell is-hidden">
+    <header class="nav">
+      <a class="logo" href="index.html">Happy <span>Birthday.</span></a>
+      <nav aria-label="Main navigation">
+        <a class="is-current" href="index.html">Home</a>
+        <a href="memories.html">Prettiest Moments</a>
+        <a href="cake.html">Make a Wish</a>
+        <a href="letter.html">Your Letter</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="sound-toggle" class="sound-btn" type="button" aria-pressed="false" aria-label="Toggle birthday chime melody">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span class="sound-label">Chimes</span>
+        </button>
+        <a class="nav-cta" href="letter.html">Open letter</a>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div class="hub-wrap">
+        <div>
+          <h1 class="hub-title">Happiest Birthday,<br><em>Riyaaa.</em></h1>
+          <p class="hub-sub">Every piece of your surprise lives behind a button below. Pick where you want to start.</p>
+          <div class="portal-list">
+            <a class="portal-link is-primary" href="memories.html">
+              <div>
+                <span>Prettiest Moments</span>
+                <small>All 6 photos in 3D</small>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            </a>
+            <a class="portal-link" href="cake.html">
+              <div>
+                <span>Make a Wish</span>
+                <small>3D interactive cake</small>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            </a>
+            <a class="portal-link" href="letter.html">
+              <div>
+                <span>Open Your Letter</span>
+                <small>Break the wax seal</small>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            </a>
+            <a class="portal-link" href="finale.html">
+              <div>
+                <span>Birthday Fireworks</span>
+                <small>Final note &amp; celebration</small>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-frame-wrap">
+          <div class="hero-3d-frame tilt-surface" id="hero-frame">
+            <img src="assets/wallpaper.jpg" alt="Riyaaa and her best friend smiling together">
+            <div class="frame-caption">
+              <span>Our favourite energy</span>
+              <strong>Forever &amp; always</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>Made with love, for Riyaaa’s special day <span>♡</span></footer>
+  </div>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    const PASSWORD = "2010";
+    const lock = document.getElementById("lock");
+    const welcome = document.getElementById("welcome");
+    const hub = document.getElementById("hub");
+    const gateCard = document.getElementById("gate-card");
+
+    window.attachTilt(gateCard, 9);
+    window.attachTilt(document.getElementById("hero-frame"), 11);
+
+    if (sessionStorage.getItem("riya_unlocked") === "1") {
+      lock.classList.add("is-hidden");
+      welcome.classList.add("is-hidden");
+      hub.classList.remove("is-hidden");
+    }
+
+    document.getElementById("unlock-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("password");
+      const error = document.getElementById("error");
+      if (input.value.trim() === PASSWORD) {
+        error.textContent = "";
+        sessionStorage.setItem("riya_unlocked", "1");
+        gateCard.classList.add("unlocking");
+        window.launchFireworks(2);
+        window.setTimeout(() => {
+          lock.classList.add("is-hidden");
+          welcome.classList.remove("is-hidden");
+        }, 420);
+      } else {
+        error.textContent = "That isn't quite right. Hint: think of your birth year ♡";
+        input.value = "";
+        input.focus();
+      }
+    });
+
+    document.getElementById("open-surprise").addEventListener("click", () => {
+      welcome.classList.add("is-hidden");
+      hub.classList.remove("is-hidden");
+      window.launchFireworks(4);
+    });
+  </script>
+</body>
+</html>

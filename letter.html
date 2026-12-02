@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f0914">
+  <title>A Letter For You · Riyaaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="nav">
+      <a class="logo" href="index.html">Happy <span>Birthday.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="memories.html">Prettiest Moments</a>
+        <a href="cake.html">Make a Wish</a>
+        <a class="is-current" href="letter.html">Your Letter</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="sound-toggle" class="sound-btn" type="button" aria-pressed="false" aria-label="Toggle birthday chime melody">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span class="sound-label">Chimes</span>
+        </button>
+        <a class="nav-cta" href="finale.html">Fireworks</a>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div class="section-heading">
+        <h2>Just for <em>you.</em></h2>
+        <p>Tap the wax seal to break it open and read your birthday letter.</p>
+      </div>
+
+      <div class="envelope-stage" id="envelope-stage">
+        <div class="envelope-closed" id="envelope-closed">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">
+            <span class="envelope-to">To: Riyaaa</span>
+            <button id="open-letter-btn" class="wax-seal" type="button" aria-label="Break wax seal and open letter">
+              <span>R</span>
+            </button>
+            <span class="envelope-tap">Tap seal to open</span>
+          </div>
+        </div>
+
+        <article class="letter is-sealed" id="letter-card">
+          <div class="letter-top">
+            <span>A LETTER FOR YOU</span>
+            <span class="letter-heart" aria-hidden="true">♡</span>
+          </div>
+          <p class="dear">Happiest Birthday Riyaaa&lt;3</p>
+          <p>You're my best friend, my soulmate, my sister, my darling, my jaan, my person, my partner in crime, my comfort, my safe place, my favourite human, my everything😘</p>
+          <p>I can’t imagine my life without you in it🥹</p>
+          <p>Thank you for always being there for me🥰</p>
+          <p>Thanks for the party😋</p>
+          <p>I hope that we will be together forever ♾️</p>
+          <p class="signoff"><strong>I love you so much💗</strong></p>
+        </article>
+      </div>
+
+      <div class="page-footer-nav">
+        <a class="button button-ghost" href="cake.html">← Make a Wish</a>
+        <a class="button button-primary" href="finale.html">Next: Birthday Fireworks →</a>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    const envelopeClosed = document.getElementById("envelope-closed");
+    const letterCard = document.getElementById("letter-card");
+    const openLetterBtn = document.getElementById("open-letter-btn");
+
+    function openLetter() {
+      envelopeClosed.classList.add("is-opening");
+      window.setTimeout(() => {
+        envelopeClosed.classList.add("is-hidden");
+        letterCard.classList.remove("is-sealed");
+        letterCard.classList.add("is-open");
+        window.launchFireworks(3);
+        window.playWishChime();
+      }, 420);
+    }
+
+    openLetterBtn.addEventListener("click", openLetter);
+    envelopeClosed.addEventListener("click", (e) => {
+      if (e.target !== openLetterBtn) openLetter();
+    });
+  </script>
+</body>
+</html>
